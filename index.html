@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas</title>
+  <style>
+    :root {
+      --pine: #123d32;
+      --deep-pine: #09251f;
+      --cream: #fff8e8;
+      --gold: #dcae62;
+      --red: #b93232;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: "Trebuchet MS", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 50% 20%, rgba(255,255,255,.09), transparent 24rem),
+        linear-gradient(145deg, #153f35 0%, #0b2d25 65%, #071e1a 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+    }
+
+    .snow {
+      position: fixed;
+      inset: -20vh 0 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, #fff 1.2px, transparent 1.7px),
+        radial-gradient(circle, rgba(255,255,255,.8) 1px, transparent 1.5px);
+      background-size: 56px 56px, 83px 83px;
+      background-position: 0 0, 19px 31px;
+      animation: snowfall 14s linear infinite;
+    }
+
+    @keyframes snowfall {
+      to { transform: translateY(20vh); }
+    }
+
+    .scene {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 48px 20px 84px;
+      perspective: 1400px;
+    }
+
+    .card-wrap {
+      position: relative;
+      width: min(720px, 86vw);
+      aspect-ratio: 1.55;
+      transform-style: preserve-3d;
+      transition: transform .12s ease-out;
+    }
+
+    .card {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #f8f1dc;
+      box-shadow:
+        0 38px 80px rgba(0, 0, 0, .34),
+        0 12px 24px rgba(0, 0, 0, .18),
+        inset 0 0 0 1px rgba(255,255,255,.8);
+      transform-style: preserve-3d;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      z-index: 5;
+      border: 1px solid rgba(156, 121, 65, .38);
+      border-radius: 15px;
+      pointer-events: none;
+    }
+
+    .left-page,
+    .right-page {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      overflow: hidden;
+    }
+
+    .left-page {
+      left: 0;
+      background:
+        linear-gradient(90deg, rgba(113, 91, 54, .09), transparent 12%, transparent 88%, rgba(113, 91, 54, .12)),
+        #fbf5e5;
+    }
+
+    .right-page {
+      right: 0;
+      background:
+        linear-gradient(90deg, rgba(113, 91, 54, .12), transparent 12%, transparent 88%, rgba(113, 91, 54, .05)),
+        #fff9ea;
+    }
+
+    .center-fold {
+      position: absolute;
+      z-index: 4;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 14px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(60,44,25,.13), transparent 48%, rgba(255,255,255,.75));
+      filter: blur(.2px);
+    }
+
+    .art {
+      position: absolute;
+      width: 76%;
+      height: 70%;
+      left: 12%;
+      top: 14%;
+    }
+
+    .moon {
+      position: absolute;
+      width: 92px;
+      aspect-ratio: 1;
+      right: 12%;
+      top: 8%;
+      border-radius: 50%;
+      background: #eadca9;
+      box-shadow: 0 0 32px rgba(234,220,169,.36);
+    }
+
+    .moon::after {
+      content: "";
+      position: absolute;
+      width: 76%;
+      aspect-ratio: 1;
+      left: 14%;
+      top: -8%;
+      border-radius: 50%;
+      background: #fbf5e5;
+    }
+
+    .hill {
+      position: absolute;
+      left: -12%;
+      right: -12%;
+      bottom: -18%;
+      height: 54%;
+      border-radius: 50% 50% 0 0;
+      background: #d8e0cf;
+      box-shadow: inset 0 12px 20px rgba(255,255,255,.7);
+    }
+
+    .tree {
+      position: absolute;
+      left: 15%;
+      bottom: 14%;
+      width: 180px;
+      height: 230px;
+      filter: drop-shadow(10px 14px 10px rgba(49,67,51,.18));
+    }
+
+    .tree-part {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 74px solid transparent;
+      border-right: 74px solid transparent;
+      border-bottom: 112px solid #4f7561;
+    }
+
+    .tree-part.one { bottom: 58px; }
+    .tree-part.two { bottom: 104px; border-left-width: 58px; border-right-width: 58px; border-bottom-width: 94px; border-bottom-color: #5d8069; }
+    .tree-part.three { bottom: 145px; border-left-width: 43px; border-right-width: 43px; border-bottom-width: 72px; border-bottom-color: #668873; }
+
+    .trunk {
+      position: absolute;
+      width: 22px;
+      height: 58px;
+      left: calc(50% - 11px);
+      bottom: 18px;
+      background: #7a5b3d;
+      border-radius: 3px;
+    }
+
+    .star {
+      position: absolute;
+      left: calc(50% - 18px);
+      top: 0;
+      width: 36px;
+      height: 36px;
+      color: #d7ad57;
+      font-size: 42px;
+      line-height: 36px;
+      text-align: center;
+      filter: drop-shadow(0 3px 3px rgba(130,93,41,.25));
+    }
+
+    .gift {
+      position: absolute;
+      right: 19%;
+      bottom: 12%;
+      width: 78px;
+      height: 66px;
+      background: #a94a43;
+      border-radius: 3px;
+      box-shadow: 8px 10px 16px rgba(48,69,52,.16);
+    }
+
+    .gift::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      right: -7px;
+      top: -12px;
+      height: 18px;
+      background: #c05b50;
+      border-radius: 3px;
+    }
+
+    .gift::after {
+      content: "";
+      position: absolute;
+      left: 34px;
+      top: -12px;
+      bottom: 0;
+      width: 11px;
+      background: #dcbf75;
+    }
+
+    .message {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12% 13%;
+      text-align: center;
+      color: #3f5749;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #a68a50;
+      font-size: clamp(10px, 1.2vw, 14px);
+      font-weight: 700;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 300px;
+      color: #9d3933;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 6.2vw, 74px);
+      font-weight: 600;
+      line-height: .82;
+      letter-spacing: -.06em;
+      transform: rotate(-2deg);
+      text-shadow: 0 2px 0 rgba(255,255,255,.8);
+    }
+
+    h1 span {
+      display: block;
+      margin-top: 14px;
+      color: #3f6252;
+      font-family: "Trebuchet MS", sans-serif;
+      font-size: .34em;
+      line-height: 1;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .divider {
+      width: 72px;
+      height: 14px;
+      margin: 18px 0 12px;
+      background:
+        linear-gradient(45deg, transparent 44%, #d1ad68 45% 55%, transparent 56%) 0 0 / 14px 14px,
+        linear-gradient(-45deg, transparent 44%, #d1ad68 45% 55%, transparent 56%) 7px 0 / 14px 14px;
+    }
+
+    .wish {
+      max-width: 270px;
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(12px, 1.45vw, 17px);
+      line-height: 1.75;
+    }
+
+    .seal {
+      position: absolute;
+      z-index: 8;
+      left: 50%;
+      bottom: -31px;
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      transform: translateX(-50%) translateZ(28px);
+      border: 4px solid #f2d6a0;
+      border-radius: 50%;
+      color: #f7dda9;
+      background: radial-gradient(circle at 35% 30%, #ca6c60, #9e3030 58%, #752927);
+      box-shadow: 0 8px 18px rgba(74,43,30,.28), inset 0 0 0 3px rgba(118,41,39,.5);
+      font-family: Georgia, serif;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    .seal:hover { filter: brightness(1.08); }
+
+    .seal:active { transform: translateX(-50%) translateZ(24px) scale(.96); }
+
+    .footer {
+      position: fixed;
+      z-index: 3;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      color: rgba(255,248,232,.68);
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+      .scene { padding-inline: 12px; }
+      .card-wrap { width: min(94vw, 520px); aspect-ratio: 1.22; }
+      .left-page, .right-page { width: 50%; }
+      .art { width: 86%; left: 7%; }
+      .tree { width: 130px; transform: scale(.72); transform-origin: bottom center; left: 6%; }
+      .gift { right: 9%; width: 58px; height: 50px; }
+      .gift::after { left: 24px; }
+      .moon { width: 62px; }
+      .message { padding-inline: 10%; }
+      h1 { font-size: clamp(34px, 10vw, 52px); }
+      .wish { line-height: 1.5; }
+      .footer { bottom: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snow { animation: none; }
+      .card-wrap { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow"></div>
+
+  <main class="scene">
+    <div class="card-wrap" id="cardWrap">
+      <article class="card" id="card" aria-label="聖誕祝福卡">
+        <section class="left-page" aria-label="聖誕風景">
+          <div class="art">
+            <div class="moon"></div>
+            <div class="hill"></div>
+            <div class="tree" aria-hidden="true">
+              <div class="star">☆</div>
+              <div class="tree-part one"></div>
+              <div class="tree-part two"></div>
+              <div class="tree-part three"></div>
+              <div class="trunk"></div>
+            </div>
+            <div class="gift"></div>
+          </div>
+        </section>
+
+        <div class="center-fold"></div>
+
+        <section class="right-page">
+          <div class="message">
+            <p class="eyebrow">Warmest wishes</p>
+            <h1>Merry<span>Christmas</span></h1>
+            <div class="divider"></div>
+            <p class="wish">願這個冬季充滿溫暖、歡笑與美好的相遇。<br />祝你聖誕快樂，新年幸福。</p>
+          </div>
+        </section>
+
+        <button class="seal" id="seal" type="button" aria-label="點擊閃耀">✦</button>
+      </article>
+    </div>
+  </main>
+
+  <div class="footer">Season of joy · 2026</div>
+
+  <script>
+    const wrap = document.getElementById("cardWrap");
+    const card = document.getElementById("card");
+    const seal = document.getElementById("seal");
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelector(".scene").addEventListener("pointermove", (event) => {
+        const rect = wrap.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        wrap.style.transform = `rotateX(${y * -9}deg) rotateY(${x * 11}deg) translateZ(8px)`;
+      });
+
+      document.querySelector(".scene").addEventListener("pointerleave", () => {
+        wrap.style.transform = "";
+      });
+    }
+
+    seal.addEventListener("click", () => {
+      card.animate(
+        [
+          { transform: "rotateZ(0deg) scale(1)" },
+          { transform: "rotateZ(-1deg) scale(1.025)" },
+          { transform: "rotateZ(1deg) scale(1.025)" },
+          { transform: "rotateZ(0deg) scale(1)" }
+        ],
+        { duration: 520, easing: "ease-out" }
+      );
+    });
+  </script>
+</body>
+</html>
